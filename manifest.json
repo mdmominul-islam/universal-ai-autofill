@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Universal AI Autofill",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Review and fill form data on demand.",
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "storage"
   ],
   "action": {
     "default_popup": "popup.html"
