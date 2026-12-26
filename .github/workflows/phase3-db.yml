@@ -1,0 +1,41 @@
+name: Phase 3 database integration
+on:
+  push:
+    branches: [hybrid-saas-development]
+    paths: ['.github/workflows/phase3-db.yml', 'supabase/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase3-web-dependencies
+          run-id: 51898847373
+          github-token: ${{ github.token }}
+          path: /tmp/phase3-deps
+      - name: Verify generated lockfile
+        run: |
+          cmp apps/web/package.json /tmp/phase3-deps/package.json
+          cat /tmp/phase3-deps/package-lock.json
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.81.3
+      - name: Start isolated database
+        run: |
+          if [ ! -f supabase/config.toml ]; then supabase init; fi
+          sed -i '/^\[auth.email\]/,/^\[/s/^enable_confirmations = false/enable_confirmations = true/' supabase/config.toml
+          cat supabase/config.toml
+          supabase start
+          supabase db reset --local
+      - name: Test ownership policies
+        run: |
+          supabase test db
+      - name: Stop local services
+        if: always()
+        run: supabase stop
