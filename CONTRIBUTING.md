@@ -1,0 +1,2 @@
+# Contributing
+Open an issue describing the problem or proposed improvement. Use synthetic data only. Fork or branch, install Node.js 22, run npm install, npm test and npm run build. Add tests for changes and document limitations. Keep MV3 compatibility, minimal permissions and explicit consent. Do not commit credentials, personal documents, node_modules or dist. Submit a focused pull request with actual test results and screenshots for UI changes. Maintainer approval is required for version changes and releases. See SECURITY.md for private vulnerability reporting.
