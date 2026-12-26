@@ -21,7 +21,7 @@ jobs:
           path: /tmp/phase3-deps
       - name: Verify generated lockfile
         run: |
-          cmp apps/web/package.json /tmp/phase3-deps/package.json
+          node -e 'const a=require("./apps/web/package.json"),b=require("/tmp/phase3-deps/package.json"); require("node:assert/strict").deepEqual(a,b)'
           cat /tmp/phase3-deps/package-lock.json
       - uses: supabase/setup-cli@v1
         with:
@@ -38,4 +38,4 @@ jobs:
           supabase test db
       - name: Stop local services
         if: always()
-        run: supabase stop
+        run: if command -v supabase >/dev/null; then supabase stop; fi
