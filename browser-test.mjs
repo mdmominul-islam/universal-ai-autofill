@@ -12,7 +12,7 @@ try {
   const data={name:'Test User',phone:'01712345678',email:'new@example.com'};
   const doc=document;
   const fake={getElementById:k=>k==='fill'?{addEventListener:(_,fn)=>handler=fn}:k==='status'?output:{value:data[k]||''}};
-  const chrome={tabs:{query:async()=>[{id:1,url:location.href}]},scripting:{executeScript:async({func,args})=>[{result:func(...args)}]}};
+  const chrome={tabs:{query:async()=>[{id:1,url:location.href}]},scripting:{executeScript:async({func,args})=>[{result:(0,eval)('('+func.toString()+')')(...args)}]}};
   new Function('document','chrome','confirm',source)(new Proxy(doc,{get:(t,k)=>k==='getElementById'?fake.getElementById:typeof t[k]==='function'?t[k].bind(t):t[k]}),chrome,()=>true);
   await handler();
   return {name:doc.querySelector('#name').value,phone:doc.querySelector('#phone').value,email:doc.querySelector('#email').value,password:doc.querySelector('#password').value,status:output.textContent};
