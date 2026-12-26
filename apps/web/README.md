@@ -1,0 +1,2 @@
+# Web foundation
+Node.js 22. From apps/web run npm install, npm test, npm run typecheck, npm run build, npm run dev. Open http://localhost:3000. This is a disconnected UI foundation, not a working document processor. No authentication, storage, AI, or backend is enabled. Root extension remains independent. No credentials required. Dependency lockfile and browser accessibility tests are outstanding.
