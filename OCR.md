@@ -1,0 +1,2 @@
+# OCR build (v0.2.0)
+Install Node.js, run `npm install` and `npm run build`, then load the `dist` folder via chrome://extensions. Tesseract runs locally; language model files are downloaded on first use. Image contents are not sent to an OCR service. Select a Bengali/English image, click Extract text, and review the editable output. Structured extraction and automatic mapping are not yet implemented. Browser integration has not been tested.
