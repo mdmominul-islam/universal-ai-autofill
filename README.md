@@ -16,3 +16,6 @@ Upload images or a text-based PDF, or paste text. Extract labeled information, r
 
 ## Verification and limits
 GitHub workflow #1 passed npm test, build and audit at high severity threshold, and generated an installable artifact. Browser installation, live OCR, OEP and cross-browser tests are not yet verified. Scanned PDFs, iframes, Shadow DOM and arbitrary custom widgets are not fully supported. OCR language models may require network access. See SECURITY.md. This is a beta, not a stable release.
+
+## v0.10.0 beta candidate
+Adds optional OpenAI extraction (user API key, separate billing, explicit consent), image-only PDF OCR fallback and open Shadow DOM discovery. Live API, extension installation and OCR accuracy remain unverified. Cross-origin frames and closed shadow roots are unsupported. See Releases for the latest successfully published package.
