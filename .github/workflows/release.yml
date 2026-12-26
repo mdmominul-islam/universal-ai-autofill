@@ -1,8 +1,5 @@
 name: Publish beta release
 on:
-  push:
-    paths:
-      - '.github/workflows/release.yml'
   workflow_dispatch:
 permissions:
   contents: write
