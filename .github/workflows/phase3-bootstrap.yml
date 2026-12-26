@@ -1,0 +1,48 @@
+name: Phase 3 local bootstrap
+on:
+  push:
+    branches: [hybrid-saas-development]
+    paths: ['.github/workflows/phase3-bootstrap.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate genuine dependency lockfile
+        working-directory: apps/web
+        run: |
+          npm install --save-exact @supabase/supabase-js @supabase/ssr
+          npm audit --audit-level=high
+          npm ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase3-web-dependencies
+          path: |
+            apps/web/package.json
+            apps/web/package-lock.json
+          if-no-files-found: error
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.81.3
+      - name: Generate local configuration and migration scaffold
+        run: |
+          supabase --version
+          supabase init --help
+          supabase init
+          supabase migration new --help
+          supabase migration new account_foundation
+          docker info >/dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase3-local-scaffold
+          path: |
+            supabase/config.toml
+            supabase/migrations/
+          if-no-files-found: error
