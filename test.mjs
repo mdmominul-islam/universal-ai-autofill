@@ -13,4 +13,6 @@ assert.equal(vm.runInContext("extract('Name: Test').result.name",context),'Test'
 assert.equal(vm.runInContext("extract('মোবাইল: ০১৭১২৩৪৫৬৭৮').result.phone",context),'01712345678');
 assert.equal(vm.runInContext("extract('Name: A\\nName: B').result.name",context),undefined);
 for(const f of readdirSync('.').filter(f=>f.endsWith('.js'))){const s=readFileSync(f,'utf8');for(const m of s.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g))assert.ok(html.includes('id="'+m[1]+'"'),f+': missing '+m[1]);}
+assert.equal(vm.runInContext("extract('Contact test@example.com').result.email",context),'test@example.com');
+assert.equal(vm.runInContext("extract('a@example.com b@example.com').result.email",context),undefined);
 console.log('Static checks and extraction tests passed.');
