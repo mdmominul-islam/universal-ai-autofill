@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+- Reject duplicate mapping IDs and recheck fields immediately before filling.
+- Validate build assets and local documentation links in CI.
 - Added repository audit and refreshed documentation.
 - Restricted release workflow to manual dispatch.
 - Cleaned build output and included project license.
