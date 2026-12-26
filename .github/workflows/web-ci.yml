@@ -28,7 +28,7 @@ jobs:
           path: apps/web/package-lock.json
       - name: Browser interaction and responsive checks
         run: |
-          npm install --no-save --package-lock=false playwright@1.58.2
+          npm install --no-save --package-lock=false playwright@1.58.2 axe-core@4.10.3
           npx playwright install --with-deps chromium
           npm run start -- --hostname 127.0.0.1 > /tmp/web-server.log 2>&1 &
           server=$!
@@ -39,3 +39,9 @@ jobs:
           done
           curl -fsS http://127.0.0.1:3000 >/dev/null
           node tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-visual-results
+          path: apps/web/visual-results/
+          if-no-files-found: warn
