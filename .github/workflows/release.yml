@@ -1,0 +1,30 @@
+name: Publish beta release
+on:
+  push:
+    paths:
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --audit-level=high
+      - run: cd dist && zip -qr ../universal-ai-autofill-v0.9.0-beta.zip .
+      - name: Publish verified beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.9.0-beta >/dev/null 2>&1; then
+            echo "Beta release already exists"
+          else
+            gh release create v0.9.0-beta universal-ai-autofill-v0.9.0-beta.zip --target "$GITHUB_SHA" --prerelease --title "Universal AI Autofill v0.9.0 Beta" --notes "Automated checks passed. Live browser testing remains pending. Extract ZIP and load unpacked in Chromium developer mode."
+          fi
