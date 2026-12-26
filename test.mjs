@@ -15,12 +15,15 @@ assert.equal(vm.runInContext("extract('Name: A\\nName: B').result.name",context)
 for(const f of readdirSync('.').filter(f=>f.endsWith('.js'))){const s=readFileSync(f,'utf8');for(const m of s.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g))assert.ok(html.includes('id="'+m[1]+'"'),f+': missing '+m[1]);}
 assert.equal(vm.runInContext("extract('Contact test@example.com').result.email",context),'test@example.com');
 assert.equal(vm.runInContext("extract('a@example.com b@example.com').result.email",context),undefined);
-console.log('Static checks and extraction tests passed.');
+
 
 assert.equal(manifest.version,JSON.parse(readFileSync('package.json','utf8')).version);
 assert.equal(manifest.action.default_popup,'popup.html');
 assert.deepEqual(manifest.permissions.sort(),['activeTab','scripting','storage'].sort());
 assert.equal(vm.runInContext("extract('Name: A\\nName: A').result.name",context),'A');
 assert.equal(vm.runInContext("extract('Unknown: A').result.name",context),undefined);
-const ids=[...html.matchAll(/\\bid="([^"]+)"/g)].map(m=>m[1]);
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(ids).size,ids.length);
+
+assert.ok(ids.length>20);
+console.log('Static checks and extraction tests passed.');
