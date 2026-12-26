@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+test('foundation is explicitly disconnected and exposes navigation',()=>{const s=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');for(const name of ['Dashboard','Upload Documents','My Documents','Extracted Information','My Profiles','Form Builder','Autofill','History','Settings','Help and Documentation'])assert.ok(s.includes(name));assert.ok(s.includes('Not connected'));assert.ok(s.includes('aria-current'));assert.ok(s.includes('Skip to content'));});
