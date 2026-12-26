@@ -26,3 +26,16 @@ jobs:
         with:
           name: web-lockfile
           path: apps/web/package-lock.json
+      - name: Browser interaction and responsive checks
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium
+          npm run start -- --hostname 127.0.0.1 > /tmp/web-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3000 >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000 >/dev/null
+          node tests/browser.mjs
