@@ -18,13 +18,16 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm audit --audit-level=high
-      - run: cd dist && zip -qr ../universal-ai-autofill-v0.9.0-beta.zip .
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node browser-test.mjs
+      - run: cd dist && zip -qr ../universal-ai-autofill-v0.10.0-beta.zip .
       - name: Publish verified beta
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v0.9.0-beta >/dev/null 2>&1; then
+          if gh release view v0.10.0-beta >/dev/null 2>&1; then
             echo "Beta release already exists"
           else
-            gh release create v0.9.0-beta universal-ai-autofill-v0.9.0-beta.zip --target "$GITHUB_SHA" --prerelease --title "Universal AI Autofill v0.9.0 Beta" --notes "Automated checks passed. Live browser testing remains pending. Extract ZIP and load unpacked in Chromium developer mode."
+            gh release create v0.10.0-beta universal-ai-autofill-v0.10.0-beta.zip --target "$GITHUB_SHA" --prerelease --title "Universal AI Autofill v0.10.0 Beta" --notes "Automated checks passed. Live browser testing remains pending. Extract ZIP and load unpacked in Chromium developer mode."
           fi
